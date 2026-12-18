@@ -39,16 +39,44 @@ esp_err_t SE_UART2_Configure(void)
 {
     /*
      * TODO(student) Configure UART2 for 115200 baud, 8 data bits, no parity,
-     * one stop bit, no hardware flow control and the APB clock. Keep all
-     * interrupts masked and clear pending flags before routing TX to GPIO25
-     * and RX to GPIO26. Propagate configuration and routing failures.
+     * one stop bit, no hardware flow control and the APB clock. Propagate configuration and routing failures.
      * See main/app_config.h, driver/uart.h, hal/uart_types.h,
      * soc/clk_tree_defs.h and hal/uart_ll.h.
+
+    TODO 1 
+    const uart_config_t config = {
+        .baud_rate = ,
+        .data_bits = ,
+        .parity = ,
+        .stop_bits = ,
+        .flow_ctrl = ,
+        .source_clk = ,
+    };
+
+    UART_NUM_ define in components/hal/include/hal/uart_types.h
+    esp_err_t error = uart_param_config(UART_NUM_, &config);
+
      */
     esp_err_t error = ESP_ERR_NOT_SUPPORTED;
     if (error != ESP_OK) {
         return error;
     }
+    /* 
+    TODO 2 all interrupts masked before routing TX to GPIO25
+     * and RX to GPIO26. 
+    with UARTx defined in components/soc/esp32/register/soc/uart_struct.h and redefined at link.
+    mask defined in components/hal/esp32/include/hal/uart_ll.h
+    uart_ll_disable_intr_mask(&UARTx, UART_LL_xx);
+
+    TODO 3 Clear pending flags 
+    mask defined in components/hal/esp32/include/hal/uart_ll.h
+    uart_ll_clr_intsts_mask(&UARTx, UART_LL_xx);
+
+    TODO 4 
+    UART_NUM_x defined in hal/uart_types.h.
+    return uart_set_pin(UART_NUM_x, UART_TX_GPIO, UART_RX_GPIO,
+                        UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE); */
+
     return ESP_ERR_NOT_SUPPORTED;
 }
 
